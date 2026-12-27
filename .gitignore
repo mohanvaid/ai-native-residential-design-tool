@@ -1,4 +1,27 @@
+# Node.js dependencies and build output
 node_modules/
 dist/
 out/
+
+# Existing design tool generated data
 designs/
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Private application data and uploaded media
+private_data/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
