@@ -1,23 +1,23 @@
-# Node.js dependencies and build output
+# Node.js
 node_modules/
 dist/
 out/
 
-# Existing design tool generated data
+# Generated residential designs
 designs/
 
-# Secrets and environment variables
+# Secrets
 .env
 .env.*
 !.env.example
 
-# Python generated files
+# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 
-# Private application data and uploaded media
+# Private data and uploaded images
 private_data/
 
 # IDE and operating system

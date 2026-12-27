@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-# AI-Native Residential Design Tool
+﻿# AI-Native Residential Design Tool
 
 A conversational design tool for independent houses and stilt + 3 apartment buildings in Chennai and Tamil Nadu. Every chat request becomes a small list of typed edit operations on one parametric building model, and every drawing, schedule and check is regenerated from that model.
 
@@ -12,9 +11,9 @@ This repository holds the engine (the model, edit operations, validation, the Ta
 ```sh
 npm install
 npm test          # unit tests
-npm run demo      # builds a 30×40 ft east-facing house and writes plans to ./out
-npm run reference # rebuilds the reference project: stilt + 3 on 62'6" × 52', one flat per floor
-npm run studio    # the edit canvas at http://localhost:5173 — drag a room, or ask for the change
+npm run demo      # builds a 30├ù40 ft east-facing house and writes plans to ./out
+npm run reference # rebuilds the reference project: stilt + 3 on 62'6" ├ù 52', one flat per floor
+npm run studio    # the edit canvas at http://localhost:5173 ΓÇö drag a room, or ask for the change
 ANTHROPIC_API_KEY=... npm run chat   # chat with that house in the terminal; saved to ./designs
 ANTHROPIC_API_KEY=... npm run chat -- demo-house-30x40-east   # reopen a saved design
 ```
@@ -32,7 +31,7 @@ refuse comes back as the reason rather than as a moved room. Set
 
 `npm run demo` prints each edit as a transaction (committed, blocked or rejected) with its findings, then writes:
 
-- `out/viewer.html`: one self-contained file for sharing (for example over WhatsApp). It opens offline on a phone, with tabs for the site plan and each floor, drag and pinch to pan and zoom, +/−/Fit buttons, the room, door/window and furniture schedules, the cost estimate by trade, the open checks, and a button to download the PDF.
+- `out/viewer.html`: one self-contained file for sharing (for example over WhatsApp). It opens offline on a phone, with tabs for the site plan and each floor, drag and pinch to pan and zoom, +/ΓêÆ/Fit buttons, the room, door/window and furniture schedules, the cost estimate by trade, the open checks, and a button to download the PDF.
 - `out/3d.html`: an offline 3D view (three.js inlined, about 0.7 MB) with buttons to zoom, turn, jump to each side or the top, and cut away upper floors.
 - `out/plans.pdf`: the whole drawing set: site plan, floor plans, four elevations and a section at 1:100 on A4 or A3, then the schedules and the bill of quantities.
 - `out/model.glb`: the 3D model as binary glTF for Blender, SketchUp or any web viewer.
@@ -55,7 +54,7 @@ refuse comes back as the reason rather than as a moved room. Set
 | `src/model/validate.ts` | Core invariants: overlaps, plot bounds, openings fitting their walls, windows and doors per room. |
 | `src/model/structure.ts` | Trees, columns, the structural grid and stairs: geometry (stair flights and landings, auto-placed column frames) and checks (tree root and canopy zones, floating columns, beam spans, walls with no support below, stair fit and continuity). Advisory sanity checks for the engineer, not structural design. |
 | `src/rules/` | Rule packs. `packs/tncdbr-2019.tables.ts` holds the TNCDBR 2019 numbers as data, `packs/tncdbr-2019.ts` the checks. |
-| `src/agent/` | The chat agent: Claude turns each message into typed ops through tools (`apply_edits`, `query_model`, `undo_last_request`); the engine checks them; each message becomes one revision, and the reply ends with a computed change summary (`Rev C: Living now 13'3" × 15'3" (was …) · all checks pass`). |
+| `src/agent/` | The chat agent: Claude turns each message into typed ops through tools (`apply_edits`, `query_model`, `undo_last_request`); the engine checks them; each message becomes one revision, and the reply ends with a computed change summary (`Rev C: Living now 13'3" ├ù 15'3" (was ΓÇª) ┬╖ all checks pass`). |
 | `src/output/floorplan.ts` | Floor plan sheet at 1:100: hatched walls, door swings, window symbols, D/W/V marks, room tags in ft-in and sq ft, dimension chains, setback lines, north arrow, scale bar, revision label and an advisory stamp. |
 | `src/catalogue/catalogue.ts` | Starter catalogue in generic Indian sizes: beds, wardrobes, sofas (chaise left/right), dining 4/6/8, oonjal, pooja unit, WCs, basins, appliances, cars and scooters, doors and windows. Each entry has a footprint, the clear space it needs, services and a price band, and a versioned id (`bed.queen@1`) so saved designs never change under you. |
 | `src/model/furnishing.ts` | Placed items: automatic placement clear of walls, door swings, doorways, stairs and other furniture; checks for overlaps, clearances, blocked door swings and doorways, doors that swing into each other, and narrow passages. |
@@ -64,7 +63,7 @@ refuse comes back as the reason rather than as a moved room. Set
 | `src/output/siteplan.ts` | Site plan at 1:100: trees with canopy and root zones, ground footprint, upper-floor outlines, stairs, column grid and an area statement. |
 | `src/output/elevation.ts` | Four elevations named by the true direction each side faces, in the project's colour theme, and a section cut through the stair. |
 | `src/output/schedules.ts` | Door and window schedule (count per floor), flooring schedule (tile, wastage, tile count, skirting) and furniture schedule, as tables, CSV and printable sheets. |
-| `src/cost/` | Cost estimate. `rates.ts` is the Chennai rate table (material and labour per unit, with the labour share); `boq.ts` takes quantities off the model (excavation, footings, columns, beams, lintels, slabs, stairs, steel by kg/m³, brickwork net of openings, plaster, paint, waterproofing, floor and wall tiles, skirting, doors, windows, railings, electrical points, plumbing sets), prices them with a 10% margin and 3% contingency, and reports cost per sq ft. Each line lists the element ids it was measured from. `costDelta` gives the change per edit, which ends every change summary (`cost +₹1.2 lakh to ₹29.6 lakh`), and `SetRate` overrides a rate for the project. Furniture is totalled separately. |
+| `src/cost/` | Cost estimate. `rates.ts` is the Chennai rate table (material and labour per unit, with the labour share); `boq.ts` takes quantities off the model (excavation, footings, columns, beams, lintels, slabs, stairs, steel by kg/m┬│, brickwork net of openings, plaster, paint, waterproofing, floor and wall tiles, skirting, doors, windows, railings, electrical points, plumbing sets), prices them with a 10% margin and 3% contingency, and reports cost per sq ft. Each line lists the element ids it was measured from. `costDelta` gives the change per edit, which ends every change summary (`cost +Γé╣1.2 lakh to Γé╣29.6 lakh`), and `SetRate` overrides a rate for the project. Furniture is totalled separately. |
 | `src/store/` | Saved designs. `design.ts` holds a design's branches, each with its own revision history and tags; a branch starts from any revision of another and carries on its revision letters. On disk each branch is its first snapshot plus each revision's change set, replayed on load. `repository.ts` keeps one JSON file per design, written atomically. `compare.ts` compares two designs: areas, FSI, coverage, room counts, cost, open issues and Vastu, then room by room (added, removed, resized, moved, refinished). |
 | `src/output/model3d.ts`, `src/output/viewer3d.ts` | 3D massing (walls cut around openings, glazing, sunshades, slabs, parapets, stair steps, furniture blocks, trees), a glTF writer and the offline 3D viewer. |
 | `src/output/drawingset.ts` | The drawing set in sheet order, for the PDF and the viewer tabs. |
@@ -76,12 +75,12 @@ refuse comes back as the reason rather than as a moved room. Set
 | `src/model/parking.ts` | Car bays: whether each car fits, whether it can be driven in from the gate straight or round one corner clear of columns, trees and the other cars, and whether there are as many bays as dwellings. |
 | `src/model/themes.ts` | Interior themes (classic white, warm contemporary, Chettinad earth): floor, wall and ceiling finishes per room type, applied with `ApplyTheme`. |
 | `src/core/deps.ts` | The dependency graph. Each output records what it reads; a change set says which outputs are dirty, and `OutputCache` regenerates only those. A rename redraws 8 of 32 outputs, a resize 20. |
-| `src/output/dxf.ts`, `src/output/xlsx.ts`, `src/output/raster.ts` | DXF for the draughtsman (layered, with ACI colours), XLSX for the schedules and the BOQ, and PNG for the share preview — all written without a dependency. |
+| `src/output/dxf.ts`, `src/output/xlsx.ts`, `src/output/raster.ts` | DXF for the draughtsman (layered, with ACI colours), XLSX for the schedules and the BOQ, and PNG for the share preview ΓÇö all written without a dependency. |
 | `src/output/details.ts` | Joinery elevations at 1:25: kitchen counters and wall units, wardrobes, the TV unit and the utility cupboard, with their dado and loft heights. |
 | `src/output/overlay.ts` | Compare as a drawing: added rooms green, removed red, moved or resized amber over a dashed outline of the old position. |
 | `src/store/collaboration.ts` | Roles (owner, collaborator, reviewer), comments pinned to an element, and sign-off: a registered professional's name, licence and revision replace the advisory stamp with their declaration, and freeze that revision. |
 | `src/studio/` | The edit canvas: an HTTP server that serves the plan, takes drags and nudges as ops, and shares one history with the chat box; plus a read-only share link with a preview image. |
-| `src/templates/reference-project.ts` | The reference project as one script of typed ops: stilt + 3 on 62'6" × 52' with the road to the north. |
+| `src/templates/reference-project.ts` | The reference project as one script of typed ops: stilt + 3 on 62'6" ├ù 52' with the road to the north. |
 
 ### Edit operations
 
@@ -95,7 +94,7 @@ The model only ever sees a compact text summary of the design (rooms with ids, c
 
 ## Tamil Nadu rules (TNCDBR 2019)
 
-The rule pack covers rule 35(1)(a), Non High Rise buildings of up to 16 dwellings: minimum road width, height and storeys, front, side and rear setbacks, FSI with rule 49 premium FSI, and plot coverage. Exclusions from rule 29 (open stilt parking, terrace stair rooms, a terrace WC up to 10 m²) are applied by level kind. Stairs are checked against rule 52(17) (width, tread, riser, risers per flight), and open stairs in setbacks against rule 28(a)(iii).
+The rule pack covers rule 35(1)(a), Non High Rise buildings of up to 16 dwellings: minimum road width, height and storeys, front, side and rear setbacks, FSI with rule 49 premium FSI, and plot coverage. Exclusions from rule 29 (open stilt parking, terrace stair rooms, a terrace WC up to 10 m┬▓) are applied by level kind. Stairs are checked against rule 52(17) (width, tread, riser, risers per flight), and open stairs in setbacks against rule 28(a)(iii).
 
 Values were transcribed from the extracted Gazette text, and each cell cites its rule and line. Cells marked `uncertain` need checking against the printed Gazette; the pack reports them as `info` findings when a design uses them. Amendments after 2019 are not included.
 
@@ -110,10 +109,14 @@ Values were transcribed from the extracted Gazette text, and each cell cites its
 - Rule numbers are data in a versioned pack, but the checks that read them are code, so a new authority needs a new pack module rather than only a new table.
 - The catalogue is generic Indian sizes; brand and SKU catalogues are a partner phase.
 - Designs are JSON files and the studio is a local server: there is no database, no accounts and no signed share links yet.
-- The cost estimate is a planning figure (about ±15%) from assumed sections and allowances, not a tender BOQ; footing sizes, steel and point counts are rules of thumb until the engineer's drawings exist.
+- The cost estimate is a planning figure (about ┬▒15%) from assumed sections and allowances, not a tender BOQ; footing sizes, steel and point counts are rules of thumb until the engineer's drawings exist.
 - Every output is advisory until a registered professional signs off the revision in the tool.
-=======
-# AI Home Makeover Studio
+
+---
+
+
+## Python Home Makeover Studio
+
 
 A runnable **local, single-user** FastAPI web application with a responsive frontend, persistent projects, multiple rooms and photos, genuine vision analysis and genuine image editing via OpenAI APIs, before/after slider, indicative INR budgets, and PDF export. Your three uploaded photographs are bundled as a starter project.
 
@@ -150,4 +153,3 @@ Image editing uses the documented OpenAI image edit endpoint with `gpt-image-1`,
 
 The configured image model is `gpt-image-2`. Image API usage may incur separate API charges; a ChatGPT subscription does not itself provide API credits.
 
->>>>>>> backup/home-makeover-studio
