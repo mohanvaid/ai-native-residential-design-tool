@@ -41,9 +41,11 @@ def require_room(c,rid):
  return r
 
 def client():
- if not os.getenv('OPENAI_API_KEY'): raise HTTPException(503,'AI not configured. Set OPENAI_API_KEY on the server. No synthetic results are shown.')
- from openai import OpenAI
- return OpenAI(api_key=os.environ['OPENAI_API_KEY'],timeout=180)
+    load_dotenv(ROOT / '.env', override=True)
+    if not os.getenv('OPENAI_API_KEY'):
+        raise HTTPException(503, 'AI not configured.')
+    from openai import OpenAI
+    return OpenAI(api_key=os.environ['OPENAI_API_KEY'], timeout=180)
 
 def photo_path(c,pid):
  p=c.execute('SELECT * FROM photos WHERE id=?',(pid,)).fetchone()
@@ -113,6 +115,19 @@ def get_photo(pid:str):
  with connect() as c: path=photo_path(c,pid)
  return FileResponse(path,media_type='image/jpeg',headers={'Cache-Control':'private, no-store'})
 
+@app.delete('/api/photos/{pid}')
+def delete_photo(pid:str):
+ with connect() as c:
+  p=c.execute('SELECT * FROM photos WHERE id=?',(pid,)).fetchone()
+  if not p: raise HTTPException(404,'Photo not found')
+  path=MEDIA/p['filename']
+  if p['kind']=='before':
+   c.execute("UPDATE rooms SET analysis='{}' WHERE id=?",(p['room_id'],))
+  c.execute('DELETE FROM photos WHERE id=?',(pid,))
+ if path.exists():
+  path.unlink()
+ return {'ok':True,'deleted_id':pid}
+
 @app.post('/api/rooms/{rid}/analyse')
 def analyse(rid:str):
  ai=client()
@@ -165,7 +180,7 @@ def design(rid:str,data:dict):
     "This is a conceptual visual, not a measured architectural rendering.")
  try:
   with open(MEDIA/p['filename'],'rb') as image:
-   result=ai.images.edit(model=os.getenv('OPENAI_IMAGE_MODEL','gpt-image-2'),image=image,prompt=prompt,size='1536x1024',quality='medium')
+   result=ai.images.edit(model="gpt-image-2", image=image, prompt=prompt, size="1536x1024", quality="medium")
   binary=base64.b64decode(result.data[0].b64_json)
   image=Image.open(io.BytesIO(binary)).convert('RGB')
  except Exception as e: raise HTTPException(502,'Image edit failed: '+str(e)[:250])
